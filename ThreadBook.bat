@@ -5,7 +5,7 @@ cd /d "%~dp0"
 if not exist "instance" mkdir "instance"
 
 if not exist "%~dp0ThreadBook.lnk" (
-  powershell -NoProfile -Command "$ws=New-Object -ComObject WScript.Shell; $s=$ws.CreateShortcut('%~dp0ThreadBook.lnk'); $s.TargetPath='%~dp0ThreadBook.bat'; $s.WorkingDirectory='%~dp0'; $s.IconLocation='%~dp0static\icon.ico'; $s.Save()" >nul 2>nul
+  powershell -NoProfile -Command "$ws=New-Object -ComObject WScript.Shell; foreach($dest in @('%~dp0ThreadBook.lnk', ([Environment]::GetFolderPath('Desktop')+'\ThreadBook.lnk'), ([Environment]::GetFolderPath('Programs')+'\ThreadBook.lnk'))){ try{ $s=$ws.CreateShortcut($dest); $s.TargetPath='%~dp0ThreadBook.bat'; $s.WorkingDirectory='%~dp0'; $s.IconLocation='%~dp0static\icon.ico'; $s.WindowStyle=7; $s.Save() }catch{} }" >nul 2>nul
 )
 
 set "PY_CMD="
