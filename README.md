@@ -6,6 +6,18 @@ Over time I rebuilt the interface into a fast offline React app with a lightweig
 
 ---
 
+## Features
+
+- **Structured Offline Workspace**: Organize notes into **Notebooks → Sections → Threads → Blocks**, stored locally in SQLite with bundled offline fonts and CSS.
+- **Standalone Desktop Window**: 1-click launchers for **Linux** (`ThreadBook.sh` / `ThreadBook.desktop`) and **Windows** (`ThreadBook.bat` with Desktop & Start Menu shortcuts) that auto-install dependencies into `.venv`.
+- **Writer Pad & Templates**: Fullscreen and docked Markdown editor with Split Live Preview, `Ctrl` shortcuts, above-line word & `[[Wiki-Link]]` autocomplete, custom **Block Templates**, and **Auto / Custom / No Date** block controls + quick date titles.
+- **Dynamic Thread Elements**: Insert interactive **Monthly Activity Heatmaps**, **Live Metric Charts** (Line/Bar), **Auto-Linked Milestone Bars**, **Book/Course & Daily Focus Trackers**, and **Mind-Map / Tree Charts**.
+- **Organization & Recall**: **Star Book**, pinning across all levels, per-thread persistent sorting, `#tags`, **Move / Copy**, **Block Outline**, distraction-free **Zen Mode**, **Trash with Undo**, and **Global Search (`Ctrl+K`)**.
+- **Import, Export & Backups**: Import single or multiple `.md` files, export to **`.md`**, **`.html`**, or **`.docx`**, and export/restore full **`.zip` workspace backups** in **Settings**.
+- **Themes & Motion Controls**: **Classic**, **Library**, and **Midnight** themes, **Literata Serif** / **Plus Jakarta Sans** typography, and a **Disable Animations** toggle.
+
+---
+
 ## Install & Run
 
 ### Requirements
@@ -14,8 +26,8 @@ Over time I rebuilt the interface into a fast offline React app with a lightweig
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/RaqinAlAsraar/threadbook.git
-cd threadbook
+git clone https://github.com/RaqinAlAsraar/ThreadBook.git
+cd ThreadBook
 ```
 
 ### 2. Launch ThreadBook
