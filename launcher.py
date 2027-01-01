@@ -118,7 +118,8 @@ def ensure_dependencies():
 
     # Re-exec inside the newly provisioned .venv
     if os.path.abspath(sys.executable) != os.path.abspath(vpy):
-        os.execv(vpy, [vpy, os.path.abspath(__file__)] + sys.argv[1:])
+        rc = subprocess.call([vpy, os.path.abspath(__file__)] + sys.argv[1:])
+        sys.exit(rc)
 
 
 def find_available_port(preferred=5055):
@@ -162,6 +163,16 @@ def find_app_browser():
                 candidates.append(found)
         for path in candidates:
             if path and os.path.isfile(path):
+                return path
+    elif system == "Darwin":
+        mac_candidates = [
+            "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+            "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+            "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser",
+            "/Applications/Chromium.app/Contents/MacOS/Chromium",
+        ]
+        for path in mac_candidates:
+            if os.path.isfile(path):
                 return path
     else:
         for name in (
