@@ -13,8 +13,8 @@ export default defineConfig({
   server: {
     port: 5173,
     proxy: {
-      '/api': 'http://127.0.0.1:5050',
-      '/static/uploads': 'http://127.0.0.1:5050',
+      '/api': 'http://127.0.0.1:5055',
+      '/static/uploads': 'http://127.0.0.1:5055',
     },
   },
 });

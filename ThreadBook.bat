@@ -1,18 +1,17 @@
 @echo off
 setlocal
-cd /d "%~dp0"
+set "TB_DIR=%~dp0"
+cd /d "%TB_DIR%"
 
 if not exist "instance" mkdir "instance"
 
-if not exist "%~dp0ThreadBook.lnk" (
-  powershell -NoProfile -Command "$ws=New-Object -ComObject WScript.Shell; foreach($dest in @('%~dp0ThreadBook.lnk', ([Environment]::GetFolderPath('Desktop')+'\ThreadBook.lnk'), ([Environment]::GetFolderPath('Programs')+'\ThreadBook.lnk'))){ try{ $s=$ws.CreateShortcut($dest); $s.TargetPath='%~dp0ThreadBook.bat'; $s.WorkingDirectory='%~dp0'; $s.IconLocation='%~dp0static\icon.ico'; $s.WindowStyle=7; $s.Save() }catch{} }" >nul 2>nul
-)
+powershell -NoProfile -Command "$d=$env:TB_DIR.TrimEnd('\'); $ws=New-Object -ComObject WScript.Shell; foreach($dest in @($d+'\ThreadBook.lnk', ([Environment]::GetFolderPath('Desktop')+'\ThreadBook.lnk'), ([Environment]::GetFolderPath('Programs')+'\ThreadBook.lnk'))){ try{ $s=$ws.CreateShortcut($dest); $s.TargetPath=$d+'\ThreadBook.bat'; $s.WorkingDirectory=$d; $s.IconLocation=$d+'\static\icon.ico'; $s.WindowStyle=7; $s.Save() }catch{} }" >nul 2>nul
 
 set "PY_CMD="
 if exist ".venv\Scripts\pythonw.exe" (
   ".venv\Scripts\python.exe" -c "import flask, flask_sqlalchemy, werkzeug" >nul 2>nul
   if %errorlevel%==0 (
-    start "" ".venv\Scripts\pythonw.exe" "%~dp0launcher.py"
+    start "" ".venv\Scripts\pythonw.exe" "%TB_DIR%launcher.py"
     exit /b 0
   )
 )
@@ -38,13 +37,13 @@ if "%PY_CMD%"=="" (
 if %errorlevel%==0 (
   where pythonw >nul 2>nul
   if %errorlevel%==0 (
-    start "" pythonw "%~dp0launcher.py"
+    start "" pythonw "%TB_DIR%launcher.py"
     exit /b 0
   )
 )
 
 echo Starting ThreadBook (checking dependencies)...
-%PY_CMD% "%~dp0launcher.py"
+%PY_CMD% "%TB_DIR%launcher.py"
 if %errorlevel% neq 0 (
   echo.
   echo ThreadBook exited with an error. Check instance\launcher_error.log for details.

@@ -38,7 +38,7 @@ On first launch, the launcher automatically creates `.venv` and installs the Pyt
 chmod +x ThreadBook.sh
 ./ThreadBook.sh
 ```
-*(Optional: copy `ThreadBook.desktop` to `~/.local/share/applications/` to launch from your app menu.)*
+*(Automatically registers the ThreadBook app icon and launcher in your desktop menu.)*
 
 **Windows:**
 Double-click `ThreadBook.bat`, or run in Command Prompt:
