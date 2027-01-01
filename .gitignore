@@ -1,0 +1,18 @@
+# Python & virtualenvs
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Personal database, uploads, and local app profile
+instance/
+static/uploads/
+*.db
+*.sqlite*
+
+# Frontend dependencies
+frontend/node_modules/
+
+# Demo / local media & shortcuts
+*.mp4
+*.lnk

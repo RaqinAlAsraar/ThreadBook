@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>ThreadBook</title>
+    <link rel="icon" type="image/svg+xml" href="/static/icon.svg" />
+    <link rel="icon" type="image/png" href="/static/icon.png" />
+    <script>
+      (function () {
+        var presets = {
+          classic: {
+            scheme: 'light',
+            vars: {
+              '--bg-main': '#e4e7ec',
+              '--bg-card': '#ffffff',
+              '--bg-subtle': '#d7dce4',
+              '--bg-header': '#f8f9fb',
+              '--bg-path': '#2f2928',
+              '--text-header-title': '#431c17',
+              '--text-header-sub': '#4b5563',
+              '--text-main': '#13161b',
+              '--text-card-sub': '#4b5563',
+              '--brand': '#592721',
+              '--brand-fg': '#ffffff',
+              '--border-main': '#cbd2dc'
+            }
+          },
+          library: {
+            scheme: 'light',
+            vars: {
+              '--bg-main': '#c8a182',
+              '--bg-card': '#D5B194',
+              '--bg-subtle': '#bd9677',
+              '--bg-header': '#cca789',
+              '--bg-path': '#484037',
+              '--text-header-title': '#763837',
+              '--text-header-sub': '#484037',
+              '--text-main': '#2f2821',
+              '--text-card-sub': '#484037',
+              '--brand': '#A43C3F',
+              '--brand-fg': '#f7ece3',
+              '--border-main': '#8E715A'
+            }
+          },
+          zen: {
+            scheme: 'light',
+            vars: {
+              '--bg-main': '#dce6dc',
+              '--bg-card': '#f2f6f1',
+              '--bg-subtle': '#cbd9cb',
+              '--bg-header': '#e6eee5',
+              '--bg-path': '#233b29',
+              '--text-header-title': '#1a3824',
+              '--text-header-sub': '#486350',
+              '--text-main': '#16261b',
+              '--text-card-sub': '#486350',
+              '--brand': '#2a5c3a',
+              '--brand-fg': '#f4f9f5',
+              '--border-main': '#b8cbb8'
+            }
+          },
+          crimson: {
+            scheme: 'light',
+            vars: {
+              '--bg-main': '#ebd8d5',
+              '--bg-card': '#faf2f0',
+              '--bg-subtle': '#dfc5c1',
+              '--bg-header': '#f2e4e1',
+              '--bg-path': '#5c101c',
+              '--text-header-title': '#4f0b17',
+              '--text-header-sub': '#7c434b',
+              '--text-main': '#2a0c11',
+              '--text-card-sub': '#7c434b',
+              '--brand': '#9f1d35',
+              '--brand-fg': '#ffffff',
+              '--border-main': '#d5b7b2'
+            }
+          },
+          zinc: {
+            scheme: 'dark',
+            vars: {
+              '--bg-main': '#09090b',
+              '--bg-card': '#141417',
+              '--bg-subtle': '#1f1f24',
+              '--bg-header': '#111114',
+              '--bg-path': '#064e3b',
+              '--text-header-title': '#f4f4f5',
+              '--text-header-sub': '#a1a1aa',
+              '--text-main': '#f4f4f5',
+              '--text-card-sub': '#a1a1aa',
+              '--brand': '#10b981',
+              '--brand-fg': '#052e22',
+              '--border-main': '#27272a'
+            }
+          }
+        };
+        try {
+          var key = localStorage.getItem('threadbook_theme') || 'classic';
+          var preset = presets[key] || presets.classic;
+          var root = document.documentElement;
+          root.style.colorScheme = preset.scheme;
+          root.dataset.theme = key;
+          var rf = localStorage.getItem('threadbook_reading_font') || 'serif';
+          root.dataset.readingFont = rf === 'sans' ? 'sans' : 'serif';
+          for (var k in preset.vars) {
+            root.style.setProperty(k, preset.vars[k]);
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="/static/dist/assets/index-sqOul2jm.js"></script>
+    <link rel="stylesheet" crossorigin href="/static/dist/assets/index-k1fOi1jU.css">
+  </head>
+  <body class="bg-bgMain text-textMain antialiased selection:bg-brandAccent selection:text-brandFg">
+    <div id="root"></div>
+  </body>
+</html>
