@@ -56,3 +56,9 @@ python3 launcher.py
 ## AI Harness Integration (Optional)
 
 If you use an AI coding agent (such as OpenCode or Claude Code), point it to [threadbook.md](threadbook.md) so it knows how to read, search, and write notes directly into your local ThreadBook instance.
+
+---
+
+## License
+
+MIT License — see [LICENSE](LICENSE).
